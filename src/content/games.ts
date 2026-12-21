@@ -421,7 +421,136 @@ const pastelRows: Game = {
   },
 };
 
-export const games: readonly Game[] = [museumPuzzle, pastelRows];
+const coveredLot: Game = {
+  slug: "covered-lot",
+  name: { en: "Covered Lot", tr: "Covered Lot" },
+  workingTitle: false,
+  summary: {
+    en: "A calm logic puzzle about emptying a packed lot: slide each piece out the way its nose points, and work out the colours hidden under tarps from their clues.",
+    tr: "Sıkışık bir otoparkı boşaltma üzerine sakin bir mantık bulmacası: her parçayı burnunun gösterdiği yöne kaydırırsın, brandaların altında saklanan renkleri ipuçlarından çıkarırsın.",
+  },
+  androidPackage: "com.saturnwave.deduce",
+  privacy: {
+    en: {
+      title: "Privacy Policy",
+      updated: "21 December 2026",
+      intro:
+        "This policy explains what the game Covered Lot, made by SaturnWave, does with your data. It applies to the current version of the game on Android.",
+      sections: [
+        {
+          heading: "In short",
+          paragraphs: [
+            "Covered Lot plays entirely on your phone. It has no account and no sign-in, no purchases, no advertising and no analytics, and it does not ask Android for permission to use the internet, so it cannot send anything anywhere. We collect no data about you.",
+          ],
+        },
+        {
+          heading: "Who is responsible",
+          paragraphs: [
+            "SaturnWave (Arcan Caglayan), Edmonton, Alberta, Canada, makes the game and is responsible for this policy. You can reach us at saturnwave.apps@gmail.com.",
+          ],
+        },
+        {
+          heading: "What stays on your phone",
+          paragraphs: [
+            "The game keeps your progress (the levels you cleared, your stars and your gold) and your settings in its own storage on your phone.",
+            "It also keeps a random player code it makes the first time it starts, which picks which of the game's two level sets you play and identifies no one; counts of your plays and of the help offers shown after a lost level, which it uses to limit those offers; and a note of when it first started.",
+            "None of this leaves your phone: it is sent neither to us nor to anyone else.",
+          ],
+        },
+        {
+          heading: "Backups, reinstalling and new phones",
+          paragraphs: [
+            "The game asks Android not to back up its data and not to move it to a new phone. If you uninstall the game or change phones, the game starts over.",
+          ],
+        },
+        {
+          heading: "Deleting your data",
+          paragraphs: [
+            "Everything the game keeps is on your phone, so it is in your hands: uninstalling the game deletes all of it, and so does clearing its storage from the game's page in your phone's settings (Settings > Apps > Covered Lot). We hold no data about you, so there is nothing for us to delete.",
+          ],
+        },
+        {
+          heading: "Services we use",
+          paragraphs: [
+            "Google Play installs and updates the game. The game contains no advertising, analytics or tracking services and shares nothing with anyone. We do not sell data.",
+          ],
+        },
+        {
+          heading: "Children",
+          paragraphs: [
+            "The game is not directed at children under 13. It collects no personal data from anyone, children included.",
+          ],
+        },
+        {
+          heading: "Changes",
+          paragraphs: [
+            "If online play, purchases, advertising or other services are added to the game, this policy will be updated before they arrive, and the game will ask for any consent they need. The date at the top shows the latest change.",
+          ],
+        },
+      ],
+    },
+    tr: {
+      title: "Gizlilik Politikası",
+      updated: "21 Aralık 2026",
+      intro:
+        "Bu politika, SaturnWave'in geliştirdiği Covered Lot oyununun verilerinizle ne yaptığını anlatır. Oyunun Android'deki şu anki sürümü için geçerlidir.",
+      sections: [
+        {
+          heading: "Kısaca",
+          paragraphs: [
+            "Covered Lot tamamen telefonunuzda oynanır. Hesap ve oturum açma, satın alma, reklam ve ölçüm yoktur; oyun Android'den internet izni istemez, bu yüzden hiçbir yere hiçbir şey gönderemez. Hakkınızda hiçbir veri toplamayız.",
+          ],
+        },
+        {
+          heading: "Veri sorumlusu",
+          paragraphs: [
+            "Oyunu SaturnWave (Arcan Caglayan), Edmonton, Alberta, Kanada geliştirir; bu politikadan o sorumludur. Bize saturnwave.apps@gmail.com adresinden ulaşabilirsiniz.",
+          ],
+        },
+        {
+          heading: "Telefonunuzda kalanlar",
+          paragraphs: [
+            "Oyun ilerlemenizi (geçtiğiniz bölümler, yıldızlarınız ve altınınız) ve ayarlarınızı telefonunuzda, kendi depolama alanında tutar.",
+            "Bunların yanında ilk açılışta ürettiği rastgele bir oyuncu kodunu (oyunun iki bölüm setinden hangisini oynadığınızı seçer, kimseyi tanımlamaz), oyun sayınızı ve kaybedilen bir bölümden sonra gösterilen yardım tekliflerinin sayısını (bu teklifleri sınırlamak için kullanır) ve ilk açıldığı zamanın bir notunu da tutar.",
+            "Bunların hiçbiri telefonunuzdan çıkmaz: ne bize ne de başka birine gönderilir.",
+          ],
+        },
+        {
+          heading: "Yedekleme, yeniden kurulum ve yeni telefon",
+          paragraphs: [
+            "Oyun, Android'den verilerini yedeklememesini ve yeni bir telefona taşımamasını ister. Oyunu silerseniz ya da telefon değiştirirseniz oyun baştan başlar.",
+          ],
+        },
+        {
+          heading: "Verilerinizi silmek",
+          paragraphs: [
+            "Oyunun tuttuğu her şey telefonunuzdadır, yani sizin elinizdedir: oyunu kaldırmak hepsini siler; telefonunuzun ayarlarında oyunun sayfasından (Ayarlar > Uygulamalar > Covered Lot) depolama alanını temizlemek de siler. Sizinle ilgili hiçbir veri tutmadığımız için bizim silecek bir şeyimiz yoktur.",
+          ],
+        },
+        {
+          heading: "Kullandığımız hizmetler",
+          paragraphs: [
+            "Oyunu Google Play kurar ve günceller. Oyunda reklam, ölçüm ya da izleme hizmeti yoktur ve oyun kimseyle hiçbir şey paylaşmaz. Veri satmayız.",
+          ],
+        },
+        {
+          heading: "Çocuklar",
+          paragraphs: [
+            "Oyun 13 yaşından küçük çocuklara yönelik değildir. Çocuklar dahil hiç kimseden kişisel veri toplamaz.",
+          ],
+        },
+        {
+          heading: "Değişiklikler",
+          paragraphs: [
+            "Oyuna çevrimiçi oyun, satın alma, reklam ya da başka hizmetler eklenirse bu politika onlar gelmeden önce güncellenir ve oyun gereken izni sorar. En son değişikliğin tarihi sayfanın başında yazar.",
+          ],
+        },
+      ],
+    },
+  },
+};
+
+export const games: readonly Game[] = [museumPuzzle, pastelRows, coveredLot];
 
 export function gameBySlug(slug: string): Game | undefined {
   return games.find((game) => game.slug === slug);
