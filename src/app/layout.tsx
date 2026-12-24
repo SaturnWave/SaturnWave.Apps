@@ -5,7 +5,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: { default: site.developer, template: `%s · ${site.developer}` },
-  description: `${site.developer} makes puzzle games for phones. Privacy policies and support for every game.`,
+  description: `${site.developer} makes games for phones. Privacy policies and support for every game.`,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

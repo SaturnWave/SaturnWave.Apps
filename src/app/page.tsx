@@ -7,7 +7,7 @@ export default function Home() {
     <>
       <section className="intro">
         <h1>{site.developer}</h1>
-        <p>Puzzle games for phones. Each game below has its privacy policy and support here.</p>
+        <p>Games for phones. Each game below has its privacy policy and support here.</p>
       </section>
       <ul className="game-list">
         {games.map((game) => (

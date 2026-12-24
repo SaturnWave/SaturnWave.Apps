@@ -562,8 +562,7 @@ const tides: Game = {
   privacy: {
     en: {
       title: "Privacy Policy",
-      // PLACEHOLDER: the day this page goes online, written out like the dates of the other games.
-      updated: "{DATE}",
+      updated: "24 December 2026",
       intro:
         "This page is about the Android game Rising Sea by SaturnWave, in the version without online play.",
       sections: [
@@ -641,8 +640,7 @@ const tides: Game = {
     },
     tr: {
       title: "Gizlilik Politikası",
-      // PLACEHOLDER: the day this page goes online, written out like the dates of the other games.
-      updated: "{DATE}",
+      updated: "24 Aralık 2026",
       intro:
         "Bu sayfa, SaturnWave'in Android oyunu Rising Sea içindir ve oyunun çevrimiçi olmayan sürümünü anlatır.",
       sections: [
