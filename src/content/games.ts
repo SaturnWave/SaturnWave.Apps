@@ -695,7 +695,7 @@ const tides: Game = {
         {
           heading: "Teste katılıyorsan",
           paragraphs: [
-            "Bize verdiğin e-posta adresini yalnızca Google Play'deki test listesinde ve sana testle ilgili yazarken kullanırız. Adresin, yalnızca bizim ve Google'ın görebildiği korunan geliştirici hesabımızda ve kendi özel notlarımızda durur. Sen istediğinde, en geç de oyunun testleri bittiğinde ikisinden de sileriz. Başka bir oyunumuzu da deniyorsan adresin o oyunun listesinde, o test bitene kadar kalır. Oyun hakkında söylediklerini ve telefonunun modelini adını yazmadan not ederiz.",
+            "Bize verdiğin e-posta adresini yalnızca Google Play'deki test listesinde ve sana testle ilgili yazarken kullanırız. Adresin, yalnızca bizim ve Google'ın görebildiği korunan geliştirici hesabımızda ve kendi özel notlarımızda durur. Sen istediğinde, en geç de oyunun testleri bittiğinde ikisinden de sileriz. Başka bir oyunumuzu da deniyorsan adresin o oyunun listesinde, o test bitene kadar kalır. Oyun hakkında söylediklerini ve telefonunun modelini, adını yazmadan not ederiz.",
           ],
         },
         {
