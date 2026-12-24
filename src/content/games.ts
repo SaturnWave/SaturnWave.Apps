@@ -604,19 +604,19 @@ const tides: Game = {
           heading: "If you write to us",
           paragraphs: [
             "The button \"Write to the maker\" opens your own mail app. Our address and a subject (the game's name and version) are filled in, the rest is empty. Nothing is sent unless you send it.",
-            "We use your e-mail address and what you wrote only to answer you, and delete both when the matter is settled.",
+            "We use your e-mail address only to answer you, and delete the address and your mail when the matter is settled. What you write about the game we may note down without your name, to make it better.",
           ],
         },
         {
           heading: "What we learn from Google Play",
           paragraphs: [
-            "You get the game from Google Play, where Google's own privacy policy applies. Google shows us how often the game was installed, on which kinds of device, how it is used and whether it crashed, but not who you are. Feedback you write in the store reaches us with the name the store shows.",
+            "You get the game from Google Play, where Google's own privacy policy applies. Google shows us how often the game was installed, on which kinds of device, how it is used and whether it crashed, but not who you are. Feedback you write in the store reaches us with the name the store shows, and sometimes with details of your device, such as its maker, screen size, Android version and language.",
           ],
         },
         {
           heading: "If you take part in the test",
           paragraphs: [
-            "We use the e-mail address you gave us only for the list of testers in Google Play. It stands in our protected developer account, which only we and Google can see, and in our own private notes. We delete it from both when you ask, and at the latest when the testing of the game has ended. If you also test another of our games, it stays on that game's list until that test has ended. What you tell us about the game we write down without your name.",
+            "We use the e-mail address you gave us only for the list of testers in Google Play and to write to you about the test. It stands in our protected developer account, which only we and Google can see, and in our own private notes. We delete it from both when you ask, and at the latest when the testing of the game has ended. If you also test another of our games, it stays on that game's list until that test has ended. What you tell us about the game we write down without your name.",
           ],
         },
         {
@@ -653,7 +653,7 @@ const tides: Game = {
           ],
         },
         {
-          heading: "Oyunun cihazında sakladıkları",
+          heading: "Cihazında saklananlar",
           paragraphs: [
             "Seçimlerin ve ilerlemen: dil, komutan, harita türü, rakiplerinin sayısı ve gücü, ses düzeyleri, titreşim, büyük amblemler, bitirdiğin maç sayısı ve komutanlara bakıp bakmadığın.",
             "Adaların: her biri için tarih ve saat, harita, komutanın, kaçıncı olduğun, rakiplerinin sayısı ve gücü, toprağın, adanın biçimi ve denizindeki yeri.",
@@ -676,26 +676,26 @@ const tides: Game = {
         {
           heading: "Oyunun yapmadıkları",
           paragraphs: [
-            "Adını, e-posta adresini, yaşını, konumunu, kişilerini, fotoğraflarını, kameranı ya da mikrofonunu hiç istemez, seni takip de etmez. Oyundan bize hiçbir bilgi gelmez; bu yüzden satacak ya da birine verecek bir şeyimiz de yoktur.",
+            "Adını, e-posta adresini, yaşını, konumunu, rehberini, fotoğraflarını, kameranı ya da mikrofonunu hiç istemez, seni takip de etmez. Oyundan bize hiçbir bilgi gelmez; bu yüzden satacak ya da birine verecek bir şeyimiz de yoktur.",
           ],
         },
         {
           heading: "Bize yazarsan",
           paragraphs: [
             "\"Oyunu yapana yaz\" düğmesi kendi e-posta uygulamanı açar. Adresimiz ve konu satırı (oyunun adı ve sürümü) yazılı gelir, gerisi boştur. Sen göndermedikçe hiçbir şey gitmez.",
-            "E-posta adresini ve yazdıklarını yalnızca sana yanıt vermek için kullanırız, iş bitince ikisini de sileriz.",
+            "E-posta adresini yalnızca sana yanıt vermek için kullanırız; iş bitince adresini de mesajını da sileriz. Oyun hakkında yazdıklarını, oyunu iyileştirmek için adını yazmadan not edebiliriz.",
           ],
         },
         {
           heading: "Google Play'den öğrendiklerimiz",
           paragraphs: [
-            "Oyunu Google Play'den alırsın, orada Google'ın kendi gizlilik politikası geçerlidir. Google bize oyunun kaç kez yüklendiğini, hangi tür cihazlarda çalıştığını, nasıl kullanıldığını ve çöküp çökmediğini gösterir, senin kim olduğunu göstermez. Mağazada yazdığın geri bildirim bize mağazanın gösterdiği adla gelir.",
+            "Oyunu Google Play'den alırsın, orada Google'ın kendi gizlilik politikası geçerlidir. Google bize oyunun kaç kez yüklendiğini, hangi tür cihazlarda çalıştığını, nasıl kullanıldığını ve çöküp çökmediğini gösterir, senin kim olduğunu göstermez. Mağazada yazdığın geri bildirim bize mağazanın gösterdiği adla, bazen de cihazının markası, ekran boyutu, Android sürümü ve dili gibi bilgilerle birlikte gelir.",
           ],
         },
         {
           heading: "Teste katılıyorsan",
           paragraphs: [
-            "Bize verdiğin e-posta adresini yalnızca Google Play'deki test listesi için kullanırız. Adresin, yalnızca bizim ve Google'ın görebildiği korunan geliştirici hesabımızda ve kendi özel notlarımızda durur. Sen istediğinde, en geç de oyunun testleri bittiğinde ikisinden de sileriz. Başka bir oyunumuzu da deniyorsan adresin o oyunun listesinde, o test bitene kadar kalır. Oyun hakkında söylediklerini adını yazmadan not ederiz.",
+            "Bize verdiğin e-posta adresini yalnızca Google Play'deki test listesinde ve sana testle ilgili yazarken kullanırız. Adresin, yalnızca bizim ve Google'ın görebildiği korunan geliştirici hesabımızda ve kendi özel notlarımızda durur. Sen istediğinde, en geç de oyunun testleri bittiğinde ikisinden de sileriz. Başka bir oyunumuzu da deniyorsan adresin o oyunun listesinde, o test bitene kadar kalır. Oyun hakkında söylediklerini adını yazmadan not ederiz.",
           ],
         },
         {
