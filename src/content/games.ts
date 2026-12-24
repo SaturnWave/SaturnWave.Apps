@@ -616,7 +616,7 @@ const tides: Game = {
         {
           heading: "If you take part in the test",
           paragraphs: [
-            "We use the e-mail address you gave us only for the list of testers in Google Play and to write to you about the test. It stands in our protected developer account, which only we and Google can see, and in our own private notes. We delete it from both when you ask, and at the latest when the testing of the game has ended. If you also test another of our games, it stays on that game's list until that test has ended. What you tell us about the game we write down without your name.",
+            "We use the e-mail address you gave us only for the list of testers in Google Play and to write to you about the test. It stands in our protected developer account, which only we and Google can see, and in our own private notes. We delete it from both when you ask, and at the latest when the testing of the game has ended. If you also test another of our games, it stays on that game's list until that test has ended. We write down, without your name, what you tell us about the game and which phone you use.",
           ],
         },
         {
@@ -695,7 +695,7 @@ const tides: Game = {
         {
           heading: "Teste katılıyorsan",
           paragraphs: [
-            "Bize verdiğin e-posta adresini yalnızca Google Play'deki test listesinde ve sana testle ilgili yazarken kullanırız. Adresin, yalnızca bizim ve Google'ın görebildiği korunan geliştirici hesabımızda ve kendi özel notlarımızda durur. Sen istediğinde, en geç de oyunun testleri bittiğinde ikisinden de sileriz. Başka bir oyunumuzu da deniyorsan adresin o oyunun listesinde, o test bitene kadar kalır. Oyun hakkında söylediklerini adını yazmadan not ederiz.",
+            "Bize verdiğin e-posta adresini yalnızca Google Play'deki test listesinde ve sana testle ilgili yazarken kullanırız. Adresin, yalnızca bizim ve Google'ın görebildiği korunan geliştirici hesabımızda ve kendi özel notlarımızda durur. Sen istediğinde, en geç de oyunun testleri bittiğinde ikisinden de sileriz. Başka bir oyunumuzu da deniyorsan adresin o oyunun listesinde, o test bitene kadar kalır. Oyun hakkında söylediklerini ve telefonunun modelini adını yazmadan not ederiz.",
           ],
         },
         {
