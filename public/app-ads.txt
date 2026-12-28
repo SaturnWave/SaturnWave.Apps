@@ -1,2 +1,3 @@
 # app-ads.txt for SaturnWave games.
 # The authorised sellers' lines (for example AdMob's) are added here when a game shows ads.
+google.com, pub-9257791752818628, DIRECT, f08c47fec0942fa0
