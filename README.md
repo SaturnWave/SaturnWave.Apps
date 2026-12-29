@@ -19,7 +19,8 @@ It is a Next.js site with a static export (`output: "export"`), written in TypeS
 ## Adding a game
 
 Add an entry to `src/content/games.ts`: its slug (it goes into the store listing, so it never changes), its names,
-a summary, its Android package and its privacy policy in every language of `src/content/site.ts`.
+a summary, its Android package and its privacy policy: in English always, and in any other language of
+`src/content/site.ts`. The address of a language the policy lacks shows the English text.
 
 ## Working on it
 

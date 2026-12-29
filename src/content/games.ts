@@ -1,4 +1,4 @@
-import type { Language } from "./site";
+import { languages, type Language } from "./site";
 
 export type PolicySection = { heading: string; paragraphs: readonly string[] };
 
@@ -20,7 +20,8 @@ export type Game = {
   androidPackage: string;
   /** The store page, once the game is published. */
   storeUrl?: string;
-  privacy: Record<Language, PrivacyPolicy>;
+  /** The policy in the languages it is published in. English is always one of them and stands in for the others. */
+  privacy: Partial<Record<Language, PrivacyPolicy>> & { en: PrivacyPolicy };
 };
 
 const museumPuzzle: Game = {
@@ -562,7 +563,7 @@ const tides: Game = {
   privacy: {
     en: {
       title: "Privacy Policy",
-      updated: "24 December 2026",
+      updated: "29 December 2026",
       intro:
         "This page is about the Android game Rising Sea by SaturnWave, in the version without online play.",
       sections: [
@@ -575,8 +576,8 @@ const tides: Game = {
         {
           heading: "What the game keeps on your device",
           paragraphs: [
-            "Your choices and your progress: language, commander, kind of map, number and strength of rivals, sound volumes, vibration, larger emblems, number of finished matches, and whether you have looked at the commanders.",
-            "Your islands: for each one the date and time, the map, your commander, your place, the number and strength of your rivals, your land, the island's shape and its spot in your sea.",
+            "Your choices and your progress: language, commander, kind of map, number and strength of rivals, sound volumes, vibration, larger emblems, number of finished matches, how many of the last ones went badly, whether you have looked at the commanders, whether you have seen the introduction, your stars in the voyage, and how often you finished a chapter without one.",
+            "Your islands: for each one the date and time, the map, your commander, your place, the number and strength of your rivals, your land, the island's shape, its spot in your sea, and its chapter if it comes from the voyage.",
             "Unity, the engine behind the game, may add technical values, such as the screen size or a random number for this installation.",
             "All of this stays in the game's own storage. Other apps cannot read it, and the game sends it to nobody.",
           ],
@@ -638,84 +639,6 @@ const tides: Game = {
         },
       ],
     },
-    tr: {
-      title: "Gizlilik Politikası",
-      updated: "24 Aralık 2026",
-      intro:
-        "Bu sayfa, SaturnWave'in Android oyunu Rising Sea içindir ve oyunun çevrimiçi olmayan sürümünü anlatır.",
-      sections: [
-        {
-          heading: "Kısaca",
-          paragraphs: [
-            "Oyun senin hakkında hiçbir bilgi toplamaz ve cihazından hiçbir şey göndermez. Hesap yok, reklam yok, satın alma yok, çevrimiçi oyun yok.",
-          ],
-        },
-        {
-          heading: "Cihazında saklananlar",
-          paragraphs: [
-            "Seçimlerin ve ilerlemen: dil, komutan, harita türü, rakiplerinin sayısı ve gücü, ses düzeyleri, titreşim, büyük amblemler, bitirdiğin maç sayısı ve komutanlara bakıp bakmadığın.",
-            "Adaların: her biri için tarih ve saat, harita, komutanın, kaçıncı olduğun, rakiplerinin sayısı ve gücü, toprağın, adanın biçimi ve denizindeki yeri.",
-            "Oyunun altyapısı olan Unity bunlara teknik değerler ekleyebilir, örneğin ekranın boyutunu ya da bu yükleme için rastgele bir numarayı.",
-            "Hepsi oyunun kendi alanında durur. Başka uygulamalar bunları okuyamaz, oyun da hiç kimseye göndermez.",
-          ],
-        },
-        {
-          heading: "Kendi yedeğin",
-          paragraphs: [
-            "Cihazın yedek alıyorsa ya da yeni bir cihaza geçersen, Android bunların hepsini senin Google hesabına ya da yeni cihazına kopyalayabilir. O kopyayı biz hiç görmeyiz.",
-          ],
-        },
-        {
-          heading: "Nasıl silinir",
-          paragraphs: [
-            "Oyunu kaldır ya da Android ayarlarından oyunun verilerini sil. Yukarıda sayılanların hepsi cihazından silinir, adaların da. Android'de yedeği varsa, oyunu yeniden yüklediğinde geri gelebilir.",
-          ],
-        },
-        {
-          heading: "Oyunun yapmadıkları",
-          paragraphs: [
-            "Adını, e-posta adresini, yaşını, konumunu, rehberini, fotoğraflarını, kameranı ya da mikrofonunu hiç istemez, seni takip de etmez. Oyundan bize hiçbir bilgi gelmez; bu yüzden satacak ya da birine verecek bir şeyimiz de yoktur.",
-          ],
-        },
-        {
-          heading: "Bize yazarsan",
-          paragraphs: [
-            "\"Oyunu yapana yaz\" düğmesi kendi e-posta uygulamanı açar. Adresimiz ve konu satırı (oyunun adı ve sürümü) yazılı gelir, gerisi boştur. Sen göndermedikçe hiçbir şey gitmez.",
-            "E-posta adresini yalnızca sana yanıt vermek için kullanırız; iş bitince adresini de mesajını da sileriz. Oyun hakkında yazdıklarını, oyunu iyileştirmek için adını yazmadan not edebiliriz.",
-          ],
-        },
-        {
-          heading: "Google Play'den öğrendiklerimiz",
-          paragraphs: [
-            "Oyunu Google Play'den alırsın, orada Google'ın kendi gizlilik politikası geçerlidir. Google bize oyunun kaç kez yüklendiğini, hangi tür cihazlarda çalıştığını, nasıl kullanıldığını ve çöküp çökmediğini gösterir, senin kim olduğunu göstermez. Mağazada yazdığın geri bildirim bize mağazanın gösterdiği adla, bazen de cihazının markası, ekran boyutu, Android sürümü ve dili gibi bilgilerle birlikte gelir.",
-          ],
-        },
-        {
-          heading: "Teste katılıyorsan",
-          paragraphs: [
-            "Bize verdiğin e-posta adresini yalnızca Google Play'deki test listesinde ve sana testle ilgili yazarken kullanırız. Adresin, yalnızca bizim ve Google'ın görebildiği korunan geliştirici hesabımızda ve kendi özel notlarımızda durur. Sen istediğinde, en geç de oyunun testleri bittiğinde ikisinden de sileriz. Başka bir oyunumuzu da deniyorsan adresin o oyunun listesinde, o test bitene kadar kalır. Oyun hakkında söylediklerini ve telefonunun modelini, adını yazmadan not ederiz.",
-          ],
-        },
-        {
-          heading: "Çocuklar",
-          paragraphs: [
-            "Oyun 13 yaş ve üzeri içindir. Çocuklar dahil hiç kimseden veri toplamaz.",
-          ],
-        },
-        {
-          heading: "Bu sayfa değişirse",
-          paragraphs: [
-            "Sonraki bir sürümün, örneğin çevrimiçi oyun için, veriye ihtiyacı olursa bu sayfa ve tarihi o sürüm çıkmadan önce değişir.",
-          ],
-        },
-        {
-          heading: "Biz kimiz, hakların neler",
-          paragraphs: [
-            "Rising Sea oyununu SaturnWave yapıyor. Hakkında ne tuttuğumuzu istediğin zaman sorabilir, düzeltilmesini ya da silinmesini isteyebilirsin: saturnwave.apps@gmail.com. En geç 30 gün içinde yanıt veririz.",
-          ],
-        },
-      ],
-    },
   },
 };
 
@@ -723,4 +646,15 @@ export const games: readonly Game[] = [museumPuzzle, pastelRows, coveredLot, tid
 
 export function gameBySlug(slug: string): Game | undefined {
   return games.find((game) => game.slug === slug);
+}
+
+/** The languages a game's policy is published in. */
+export function policyLanguages(game: Game): readonly Language[] {
+  return languages.filter((language) => game.privacy[language] !== undefined);
+}
+
+/** What somebody reads who asks for the policy in this language: the English text when the game does not have it in theirs. */
+export function policyFor(game: Game, asked: Language): { language: Language; policy: PrivacyPolicy } {
+  const policy = game.privacy[asked];
+  return policy ? { language: asked, policy } : { language: "en", policy: game.privacy.en };
 }

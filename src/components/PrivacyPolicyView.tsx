@@ -1,6 +1,6 @@
 import Link from "next/link";
-import type { Game } from "@/content/games";
-import { languageNames, languages, site, type Language } from "@/content/site";
+import { policyFor, policyLanguages, type Game } from "@/content/games";
+import { languageNames, site, type Language } from "@/content/site";
 
 const contactWords: Record<Language, { heading: string; write: string; pending: string }> = {
   en: { heading: "Contact", write: "Questions about this policy:", pending: "A contact address will be added here before the game is released." },
@@ -9,25 +9,28 @@ const contactWords: Record<Language, { heading: string; write: string; pending: 
 
 const updatedWord: Record<Language, string> = { en: "Last updated", tr: "Son güncelleme" };
 
-/** One game's privacy policy in one language, with links to the same policy in the other languages. */
-export function PrivacyPolicyView({ game, language }: { game: Game; language: Language }) {
-  const policy = game.privacy[language];
+/** One game's privacy policy in one language, or in English where that one is missing, with links to its other languages. */
+export function PrivacyPolicyView({ game, language: asked }: { game: Game; language: Language }) {
+  const { language, policy } = policyFor(game, asked);
+  const published = policyLanguages(game);
   const contact = contactWords[language];
   return (
     <article className="policy" lang={language}>
-      <nav aria-label="Languages" className="language-switch">
-        {languages.map((other) =>
-          other === language ? (
-            <span key={other} aria-current="page">
-              {languageNames[other]}
-            </span>
-          ) : (
-            <Link key={other} href={`/games/${game.slug}/privacy/${other}/`} hrefLang={other}>
-              {languageNames[other]}
-            </Link>
-          ),
-        )}
-      </nav>
+      {published.length > 1 && (
+        <nav aria-label="Languages" className="language-switch">
+          {published.map((other) =>
+            other === language ? (
+              <span key={other} aria-current="page">
+                {languageNames[other]}
+              </span>
+            ) : (
+              <Link key={other} href={`/games/${game.slug}/privacy/${other}/`} hrefLang={other}>
+                {languageNames[other]}
+              </Link>
+            ),
+          )}
+        </nav>
+      )}
       <h1>
         {policy.title} · {game.name[language]}
       </h1>

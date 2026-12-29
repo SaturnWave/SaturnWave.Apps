@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { gameBySlug, games } from "@/content/games";
-import { languageNames, languages } from "@/content/site";
+import { gameBySlug, games, policyLanguages } from "@/content/games";
+import { languageNames } from "@/content/site";
 
 export const dynamicParams = false;
 
@@ -31,7 +31,7 @@ export default async function GamePage({ params }: PageProps<"/games/[slug]">) {
       </p>
       <h2>Privacy policy</h2>
       <ul className="link-list">
-        {languages.map((language) => (
+        {policyLanguages(game).map((language) => (
           <li key={language}>
             <Link href={`/games/${game.slug}/privacy/${language}/`} hrefLang={language}>
               {languageNames[language]}
