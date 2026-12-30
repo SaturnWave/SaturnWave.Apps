@@ -215,10 +215,23 @@ p {
 
 .panel .film {
   container-type: inline-size;
-  height: clamp(420px, 64vh, 760px);
 }
 
-/* As many screens as fit without cropping them much. */
+/* Whole screens, never cropped: the panel is as tall as they are. */
+.panel .film-shots {
+  position: static;
+}
+
+.panel .film-shots img {
+  height: auto;
+}
+
+/* A clip or a drawing has no height of its own. */
+.panel .film:not(:has(.film-shots)) {
+  aspect-ratio: 9 / 8;
+}
+
+/* As many screens as fit at a good size. */
 @container (max-width: 780px) {
   .film-shots img:nth-child(n + 3) {
     display: none;
@@ -606,11 +619,6 @@ p {
 }
 
 @media (max-width: 600px) {
-  .panel .film {
-    height: auto;
-    aspect-ratio: 9 / 8;
-  }
-
   .screenshots {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
