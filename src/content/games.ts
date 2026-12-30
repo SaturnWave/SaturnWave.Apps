@@ -18,8 +18,10 @@ export type Game = {
   workingTitle: boolean;
   summary: Record<Language, string>;
   androidPackage: string;
-  /** The store page, once the game is published. */
+  /** The store page, once the game is public there. A game with one is listed on the front page; the others are not. */
   storeUrl?: string;
+  /** What the game's own page tells players about it, a line each. */
+  features?: readonly string[];
   /** The policy in the languages it is published in. English is always one of them and stands in for the others. */
   privacy: Partial<Record<Language, PrivacyPolicy>> & { en: PrivacyPolicy };
 };
@@ -27,12 +29,20 @@ export type Game = {
 const museumPuzzle: Game = {
   slug: "museum-puzzle",
   name: { en: "Museum Puzzle", tr: "Müze Yapbozu" },
-  workingTitle: true,
+  workingTitle: false,
   summary: {
     en: "A match-3 puzzle game: a young painter restores a museum, one jigsaw piece of a public-domain painting at a time.",
     tr: "Bir eşleştirme bulmacası: genç bir ressam, kamu malı tabloların yapboz parçalarıyla bir müzeyi onarır.",
   },
   androidPackage: "com.saturnwave.museumpuzzle",
+  storeUrl: "https://play.google.com/store/apps/details?id=com.saturnwave.museumpuzzle",
+  features: [
+    "100 public-domain paintings in 20 rooms, from the Impressionists back to the fifteenth century.",
+    "1,000 levels, and every one can be won without boosters.",
+    "A world map of art, with a pin where each painting was made or the place it shows.",
+    "Plays without a connection; your cloud save catches up once you are back online.",
+    "In 13 languages.",
+  ],
   privacy: {
     en: {
       title: "Privacy Policy",
@@ -246,6 +256,14 @@ const pastelRows: Game = {
     tr: "Sakin bir blok bulmacası: parçaları kare bir ızgaraya yerleştirip dolu satır ve sütunları temizlersin; Klasik, Macera, Günlük bulmaca ve haftalık Lig.",
   },
   androidPackage: "com.saturnwave.pastelrows",
+  storeUrl: "https://play.google.com/store/apps/details?id=com.saturnwave.pastelrows",
+  features: [
+    "No timer: a game ends only when no piece fits.",
+    "Adventure has 200 levels: collect gems, break ice, clear lines or reach a score.",
+    "The Daily puzzle deals everyone the same pieces in the same order.",
+    "No boosters and no continues in the Daily, the weekend tournament and the League.",
+    "In ten languages, with reduced motion and large text in Settings.",
+  ],
   privacy: {
     en: {
       title: "Privacy Policy",
@@ -643,6 +661,9 @@ const tides: Game = {
 };
 
 export const games: readonly Game[] = [museumPuzzle, pastelRows, coveredLot, tides];
+
+/** The games anybody can download today. The others keep their pages, which their store tests link to. */
+export const availableGames: readonly Game[] = games.filter((game) => game.storeUrl !== undefined);
 
 export function gameBySlug(slug: string): Game | undefined {
   return games.find((game) => game.slug === slug);
