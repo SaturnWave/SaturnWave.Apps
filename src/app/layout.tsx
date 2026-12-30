@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { Figtree } from "next/font/google";
+import { Albert_Sans, Gabarito } from "next/font/google";
 import Link from "next/link";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const figtree = Figtree({ subsets: ["latin", "latin-ext"] });
+// next/font downloads both at build time and serves them from this site, so a visitor's browser never contacts Google.
+const headingFont = Gabarito({ subsets: ["latin", "latin-ext"], variable: "--font-heading" });
+const textFont = Albert_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-text" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -14,17 +16,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={figtree.className}>
+    <html lang="en" className={`${headingFont.variable} ${textFont.variable}`}>
       <body>
         <header className="site-header">
           <Link href="/" className="brand">
-            <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
-              <g transform="rotate(-20 16 16)">
-                <ellipse cx="16" cy="16" rx="14.5" ry="4.8" className="brand-ring" />
-                <path d="M7.7 15.800a8.3 8.3 0 0 1 16.6 0z" className="brand-planet" />
-                <path d="M8.2 19.300a8.3 8.3 0 0 0 15.6 0q-7.8 2.9-15.6 0z" className="brand-planet" />
-              </g>
-            </svg>
             {site.developer}
           </Link>
           <nav aria-label="Site">
@@ -32,7 +27,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <Link href="/support/">Support</Link>
           </nav>
         </header>
-        <main className="page">{children}</main>
+        <main>{children}</main>
         <footer className="site-footer">
           <span>
             © {new Date().getFullYear()} {site.developer}

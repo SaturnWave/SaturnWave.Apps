@@ -1,7 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
+import { GameFilm } from "@/components/GameFilm";
 import { PlayLink } from "@/components/PlayLink";
-import { artwork } from "@/content/artwork";
 import { availableGames } from "@/content/games";
 
 export default function Home() {
@@ -9,34 +8,28 @@ export default function Home() {
     <>
       <section className="intro">
         <h1>Puzzle games for Android</h1>
-        <p className="lead">Made by SaturnWave, an independent developer in Edmonton, Canada.</p>
+        <p>Made by SaturnWave, an independent developer in Edmonton, Canada.</p>
       </section>
-      {availableGames.map((game) => {
-        const art = artwork[game.slug];
-        return (
-          <section key={game.slug} className="feature" aria-labelledby={game.slug}>
-            <div className="feature-text">
-              {art && <Image src={art.icon} alt="" className="icon" />}
-              <h2 id={game.slug}>
+      <ul className="panels">
+        {availableGames.map((game) => (
+          <li key={game.slug} className={`panel look-${game.look}`}>
+            {/* The name below is the same link; this one is only a bigger target for a finger or a mouse. */}
+            <Link href={`/games/${game.slug}/`} className="film" tabIndex={-1} aria-hidden="true">
+              <GameFilm game={game} screens={3} />
+            </Link>
+            <div className="panel-text">
+              <h2>
                 <Link href={`/games/${game.slug}/`}>{game.name.en}</Link>
               </h2>
-              <p>{game.summary.en}</p>
-              <PlayLink game={game} />
-              <p className="feature-links">
-                <Link href={`/games/${game.slug}/`}>About {game.name.en}</Link>
+              <p className="panel-summary">{game.summary.en}</p>
+              <div className="links">
+                <PlayLink game={game} />
                 <Link href={`/games/${game.slug}/privacy/`}>Privacy policy</Link>
-              </p>
-            </div>
-            {art && (
-              <div className="feature-shots">
-                {art.screenshots.slice(0, 2).map(({ image, alt }) => (
-                  <Image key={image.src} src={image} alt={alt} className="shot" />
-                ))}
               </div>
-            )}
-          </section>
-        );
-      })}
+            </div>
+          </li>
+        ))}
+      </ul>
     </>
   );
 }

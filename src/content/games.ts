@@ -10,6 +10,9 @@ export type PrivacyPolicy = {
   sections: readonly PolicySection[];
 };
 
+/** How a game's panels are coloured on the site. */
+export type GameLook = "sea" | "lot" | "rows" | "museum";
+
 export type Game = {
   /** The game's address on the site: /games/<slug>/. Store listings link to it, so it never changes. */
   slug: string;
@@ -17,6 +20,7 @@ export type Game = {
   /** True while the game's name is not final; the pages then say so. */
   workingTitle: boolean;
   summary: Record<Language, string>;
+  look: GameLook;
   androidPackage: string;
   /** The store page, once the game is public there. A game with one is listed on the front page; the others are not. */
   storeUrl?: string;
@@ -28,6 +32,7 @@ export type Game = {
 
 const museumPuzzle: Game = {
   slug: "museum-puzzle",
+  look: "museum",
   name: { en: "Museum Puzzle", tr: "Müze Yapbozu" },
   workingTitle: false,
   summary: {
@@ -249,6 +254,7 @@ const museumPuzzle: Game = {
 
 const pastelRows: Game = {
   slug: "pastel-rows",
+  look: "rows",
   name: { en: "Pastel Rows", tr: "Pastel Rows" },
   workingTitle: false,
   summary: {
@@ -442,6 +448,7 @@ const pastelRows: Game = {
 
 const coveredLot: Game = {
   slug: "covered-lot",
+  look: "lot",
   name: { en: "Covered Lot", tr: "Covered Lot" },
   workingTitle: false,
   summary: {
@@ -571,6 +578,7 @@ const coveredLot: Game = {
 
 const tides: Game = {
   slug: "tides",
+  look: "sea",
   name: { en: "Rising Sea", tr: "Rising Sea" },
   workingTitle: true,
   summary: {

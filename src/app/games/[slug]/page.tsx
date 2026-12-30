@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { GameFilm } from "@/components/GameFilm";
+import { Picture } from "@/components/Picture";
 import { PlayLink } from "@/components/PlayLink";
 import { artwork } from "@/content/artwork";
-import { gameBySlug, games, policyLanguages } from "@/content/games";
+import { availableGames, gameBySlug, games, policyLanguages } from "@/content/games";
 import { languageNames, site } from "@/content/site";
 
 export const dynamicParams = false;
@@ -33,54 +34,62 @@ export default async function GamePage({ params }: PageProps<"/games/[slug]">) {
   const game = gameBySlug((await params).slug);
   if (!game) notFound();
   const art = artwork[game.slug];
+  // The first screenshot already stands large at the top, unless a clip plays there.
+  const furtherScreenshots = art?.screenshots.slice(art.clip ? 0 : 1) ?? [];
+  const otherGames = availableGames.filter((other) => other !== game);
 
   return (
-    <article className="game">
-      <header className="game-header">
-        {art && <Image src={art.icon} alt="" className="icon" />}
-        <h1>
-          {game.name.en}
-          {game.workingTitle && <span className="badge">working title</span>}
-        </h1>
-      </header>
-      <p className="lead">{game.summary.en}</p>
-      <PlayLink game={game} />
-      {art && (
-        <ul className="shots" aria-label="Screenshots" tabIndex={0}>
-          {art.screenshots.map(({ image, alt }) => (
-            <li key={image.src}>
-              <Image src={image} alt={alt} className="shot" />
-            </li>
-          ))}
-        </ul>
-      )}
-      {game.features && (
-        <>
-          <h2>In the game</h2>
-          <ul className="features">
-            {game.features.map((feature) => (
-              <li key={feature}>{feature}</li>
+    <>
+      <article>
+        <div className={`game look-${game.look}`}>
+          <div className="film">
+            <GameFilm game={game} screens={1} />
+          </div>
+          <div className="game-text">
+            <h1>{game.name.en}</h1>
+            {game.workingTitle && <p className="working-title">Working title</p>}
+            <p className="game-summary">{game.summary.en}</p>
+            <p lang="tr">
+              {game.name.tr}: {game.summary.tr}
+            </p>
+            <div className="links">
+              <PlayLink game={game} />
+              {policyLanguages(game).map((language) => (
+                <Link key={language} href={`/games/${game.slug}/privacy/${language}/`} hrefLang={language}>
+                  Privacy policy{language !== "en" && <span lang={language}> ({languageNames[language]})</span>}
+                </Link>
+              ))}
+              <Link href="/support/">How to reach us</Link>
+            </div>
+          </div>
+        </div>
+        {game.features && (
+          <section className="features">
+            <h2>In the game</h2>
+            <ul>
+              {game.features.map((feature) => (
+                <li key={feature}>{feature}</li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {furtherScreenshots.length > 0 && (
+          <ul className="screenshots" aria-label="Screenshots">
+            {furtherScreenshots.map(({ image, alt }) => (
+              <li key={image.src}>
+                <Picture image={image} alt={alt} />
+              </li>
             ))}
           </ul>
-        </>
-      )}
-      <p lang="tr" className="secondary">
-        {game.name.tr}: {game.summary.tr}
-      </p>
-      <h2>Privacy policy</h2>
-      <ul className="link-list">
-        {policyLanguages(game).map((language) => (
-          <li key={language}>
-            <Link href={`/games/${game.slug}/privacy/${language}/`} hrefLang={language}>
-              {languageNames[language]}
-            </Link>
-          </li>
+        )}
+      </article>
+      <nav className="other-games" aria-label="Other games">
+        {otherGames.map((other) => (
+          <Link key={other.slug} href={`/games/${other.slug}/`} className={`look-${other.look}`}>
+            {other.name.en}
+          </Link>
         ))}
-      </ul>
-      <h2>Support</h2>
-      <p>
-        <Link href="/support/">How to reach us</Link>
-      </p>
-    </article>
+      </nav>
+    </>
   );
 }

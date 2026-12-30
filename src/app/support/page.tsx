@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Support" };
 
 export default function Support() {
   return (
-    <article className="support">
+    <article className="plain-page">
       <h1>Support</h1>
       {site.contactEmail ? (
         <p className="lead">
