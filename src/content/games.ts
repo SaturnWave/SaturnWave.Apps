@@ -51,14 +51,14 @@ const museumPuzzle: Game = {
   privacy: {
     en: {
       title: "Privacy Policy",
-      updated: "28 October 2026",
+      updated: "1 January 2027",
       intro:
         "This policy explains what the game Museum Puzzle, made by SaturnWave, does with your data. It applies to the current version of the game on Android and, when it is released there, on iPhone and iPad.",
       sections: [
         {
           heading: "In short",
           paragraphs: [
-            "The game keeps your game on your phone and, while Cloud save is on, a copy of your progress and wallet in an account on the servers of Unity Gaming Services. Purchases are made through Google Play or the App Store and are checked by our server code at Unity. If you allow it, the game sends short statistics without any ID to Aptabase. The game never asks for your name, e-mail address or password, has no advertising network and sends no advertising ID.",
+            "The game keeps your game on your phone and, while Cloud save is on, a copy of your progress and wallet in an account on the servers of Unity Gaming Services. Purchases are made through Google Play or the App Store and are checked by our server code at Unity. On Android, ads are brought by Google's AdMob service and open only when you ask for one; to have an ad ready, Google receives, among other things, your IP address and your phone's advertising ID. If you allow it, the game sends short statistics without any ID to Aptabase. The game never asks for your name, e-mail address or password.",
           ],
         },
         {
@@ -95,6 +95,14 @@ const museumPuzzle: Game = {
           ],
         },
         {
+          heading: "Ads",
+          paragraphs: [
+            "On Android the game shows ads from Google's AdMob service; versions released before 2027 show none. An ad opens only when you ask for one, for extra moves or for coins, and the game plays just the same if you never watch one. The game shows no ads on iPhone and iPad.",
+            "So that an ad is ready when you ask, the game asks Google for one when you start a level and when you open the shop. Google then receives your IP address (which can tell your approximate location), your phone's advertising ID, the ID Google gives our games on this phone, details of your phone and of the game, the opening of the game, your taps and the ads you watch, and diagnostics on how the app runs. Google uses these to show and measure ads, to prevent fraud and, where that is allowed, to choose ads by your interests. How Google uses data from apps like this one: https://policies.google.com/technologies/partner-sites",
+            "You decide whether ads are chosen by your interests. In the European Economic Area, the United Kingdom and Switzerland, Google's form asks you before any ad is loaded; Settings > Ad choices opens it again. In US states whose law gives you the right to opt out of personalised ads, Settings > Ad choices opens Google's form for that. At every start the game asks Google whether the form is needed where you are; with that question Google receives your IP address and details of your phone and of the game, but not the advertising ID. In Türkiye and Canada, and when your country is not known, personalised ads are off until you turn them on in Settings; in other countries they start on, and you can turn them off there at any time. Google Play tells the game the country of your account; the game sends it nowhere. You can reset or delete the advertising ID in your phone's settings.",
+          ],
+        },
+        {
           heading: "What Unity receives",
           paragraphs: [
             "The game's purchase library is Unity's. On every purchase attempt, Unity receives the product, the price, the store's receipt, your phone's model and language, and on iPhone and iPad the app identifier Apple gives your device; Unity uses them for its financial records, its legal obligations and to prevent fraud.",
@@ -120,45 +128,47 @@ const museumPuzzle: Game = {
           paragraphs: [
             "In the game: Settings > Account and cloud save > Delete my data deletes your account and your save in the cloud at once; you choose whether to delete the progress on the phone too. The attempt records can be deleted in Settings > Privacy and data. Uninstalling the game deletes all of its data from the phone.",
             "If you no longer have the game, write to saturnwave.apps@gmail.com with your player code (shown in Settings > Account and cloud save) and we will delete your account and cloud save. Only the anonymous purchase trace described above is kept, for 36 months.",
+            "What Google received for ads is kept by Google under its own policy. You can reset or delete your phone's advertising ID in the phone's settings.",
           ],
         },
         {
           heading: "Services we use",
           paragraphs: [
-            "Unity Technologies (Unity Gaming Services: the player account, cloud save, settings and our server code; the purchase library), Google (Google Play, Google Play Games), Apple (App Store, Game Center) and Aptabase (game statistics, only with your permission). Unity and the stores may process data outside your country, including in the United States; Aptabase processes the statistics in the European Union. We do not sell your data and do not share it with anyone else.",
+            "Unity Technologies (Unity Gaming Services: the player account, cloud save, settings and our server code; the purchase library), Google (Google Play, Google Play Games, AdMob for ads on Android), Apple (App Store, Game Center) and Aptabase (game statistics, only with your permission). Unity, Google and the stores may process data outside your country, including in the United States; Aptabase processes the statistics in the European Union. We do not sell your data for money. Some laws, such as those of some US states, also call it a sale or sharing when an advertising ID is passed on for personalised ads; you can turn personalised ads off as described under Ads. We share your data with no one else.",
           ],
         },
         {
           heading: "Legal basis and your rights",
           paragraphs: [
             "Where the GDPR or a similar law applies: the player account, cloud save and purchase checks are needed to provide the game you asked for; the anonymous purchase trace serves fraud prevention and our legal obligations; game statistics are sent only with your consent, which you can withdraw at any time.",
+            "Ads: in the European Economic Area, the United Kingdom and Switzerland ads are asked for only after your choice on Google's form. Personalised ads are shown there, in Türkiye and in Canada only with your consent, which you can withdraw at any time. Other ads rest on our legitimate interest in keeping the game free.",
             "You can ask us for a copy of your data, to correct or delete it, or object to its use, by writing to saturnwave.apps@gmail.com. You can also complain to your data protection authority.",
           ],
         },
         {
           heading: "Children",
           paragraphs: [
-            "The game is not directed at children under 13 and we do not knowingly collect personal data from them. If you believe a child under 13 has given us data, write to us and we will delete it.",
+            "The game is not directed at children under 13 and we do not knowingly collect personal data from them. If you believe a child under 13 has given us data, write to us and we will delete it. The game asks Google only for ads rated no higher than PG (parental guidance).",
           ],
         },
         {
           heading: "Changes",
           paragraphs: [
-            "If advertising or other services are added to the game, this policy will be updated before they arrive, and the game will ask for any consent they need. The date at the top shows the latest change.",
+            "If other services are added to the game, this policy will be updated before they arrive, and the game will ask for any consent they need. The date at the top shows the latest change.",
           ],
         },
       ],
     },
     tr: {
       title: "Gizlilik Politikası",
-      updated: "28 Ekim 2026",
+      updated: "1 Ocak 2027",
       intro:
         "Bu politika, SaturnWave'in geliştirdiği Müze Yapbozu oyununun verilerinizle ne yaptığını anlatır. Oyunun Android'deki ve yayımlandığında iPhone ve iPad'deki şu anki sürümü için geçerlidir.",
       sections: [
         {
           heading: "Kısaca",
           paragraphs: [
-            "Oyun oyununuzu telefonunuzda tutar; Bulut kaydı açıkken ilerlemenizin ve cüzdanınızın bir kopyasını da Unity Gaming Services'in sunucularındaki bir hesapta saklar. Satın almalar Google Play ya da App Store üzerinden yapılır ve Unity'deki sunucu kodumuzca doğrulanır. İzin verirseniz oyun Aptabase'e kimlik içermeyen kısa istatistikler gönderir. Oyun adınızı, e-posta adresinizi ya da bir parola sormaz; reklam ağı yoktur ve reklam kimliği gönderilmez.",
+            "Oyun oyununuzu telefonunuzda tutar; Bulut kaydı açıkken ilerlemenizin ve cüzdanınızın bir kopyasını da Unity Gaming Services'in sunucularındaki bir hesapta saklar. Satın almalar Google Play ya da App Store üzerinden yapılır ve Unity'deki sunucu kodumuzca doğrulanır. Android'de reklamları Google'ın AdMob hizmeti getirir; bir reklam yalnız siz isteyince açılır. Reklamın hazır olması için Google'a, başka bilgilerin yanında, IP adresiniz ve telefonunuzun reklam kimliği gider. İzin verirseniz oyun Aptabase'e kimlik içermeyen kısa istatistikler gönderir. Oyun adınızı, e-posta adresinizi ya da bir parola sormaz.",
           ],
         },
         {
@@ -195,6 +205,14 @@ const museumPuzzle: Game = {
           ],
         },
         {
+          heading: "Reklamlar",
+          paragraphs: [
+            "Oyun Android'de Google'ın AdMob hizmetinin reklamlarını gösterir; 2027'den önce çıkan sürümlerde reklam yoktur. Bir reklam yalnız siz isteyince açılır: fazladan hamle ya da altın için. Hiç reklam izlemezseniz de oyun aynen oynanır. iPhone ve iPad'de reklam yoktur.",
+            "İstediğinizde bir reklam hazır olsun diye oyun, bir bölüme başladığınızda ve mağazayı açtığınızda Google'dan bir reklam ister. O sırada Google'a IP adresiniz (yaklaşık konumunuz bundan anlaşılabilir), telefonunuzun reklam kimliği, Google'ın bu telefondaki oyunlarımıza verdiği kimlik, telefonunuzun ve oyunun bilgileri, oyunun açılması, dokunuşlarınız ve izlediğiniz reklamlar, bir de uygulamanın nasıl çalıştığını gösteren teşhis bilgileri gider. Google bunları reklam göstermek, ölçmek, sahtekârlığı önlemek ve izin verilen yerlerde reklamları ilgi alanlarınıza göre seçmek için kullanır. Google'ın bizimki gibi uygulamalardan aldığı verileri nasıl kullandığı: https://policies.google.com/technologies/partner-sites",
+            "Reklamların ilgi alanlarınıza göre seçilmesine siz karar verirsiniz. Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de, reklam yüklenmeden önce Google'ın formu sorar; Ayarlar > Reklam tercihleri formu yeniden açar. Yasası size kişiselleştirilmiş reklamdan çıkma hakkı veren ABD eyaletlerinde Ayarlar > Reklam tercihleri, Google'ın bunun için hazırladığı formu açar. Oyun her açılışta Google'a, bulunduğunuz yerde formun gerekip gerekmediğini sorar; bu soruyla Google'a IP adresiniz ile telefonunuzun ve oyunun bilgileri gider, reklam kimliğiniz gitmez. Türkiye'de ve Kanada'da, bir de ülkeniz bilinmediğinde, kişiselleştirilmiş reklam siz Ayarlar'dan açana kadar kapalıdır; öteki ülkelerde açık başlar, oradan istediğiniz zaman kapatabilirsiniz. Hesabınızın ülkesini oyuna Google Play söyler; oyun bunu hiçbir yere göndermez. Reklam kimliğinizi telefonunuzun ayarlarından yenileyebilir ya da silebilirsiniz.",
+          ],
+        },
+        {
           heading: "Unity'ye gidenler",
           paragraphs: [
             "Oyunun satın alma altyapısı Unity'nindir. Her satın alma denemesinde Unity'ye ürün, fiyat, mağazanın fişi, telefonunuzun modeli ve dili, iPhone ve iPad'de de Apple'ın cihaza verdiği uygulama kimliği gider; Unity bunları kendi mali kayıtları, yasal yükümlülükleri ve sahtekârlığı önlemek için kullanır.",
@@ -220,31 +238,33 @@ const museumPuzzle: Game = {
           paragraphs: [
             "Oyunun içinden: Ayarlar > Hesap ve bulut kaydı > Verilerimi sil, buluttaki hesabınızı ve kaydınızı hemen siler; telefondaki ilerlemeyi de silip silmeyeceğinizi siz seçersiniz. Deneme kayıtları Ayarlar > Gizlilik ve veri'den silinebilir. Oyunu kaldırmak bütün verilerini telefondan siler.",
             "Oyun artık telefonunuzda değilse saturnwave.apps@gmail.com adresine oyuncu kodunuzla (Ayarlar > Hesap ve bulut kaydı'nda yazar) yazın; hesabınızı ve bulut kaydınızı sileriz. Yalnız yukarıda anlatılan kimliksiz satın alma izi 36 ay saklanır.",
+            "Google'ın reklamlar için aldıklarını Google kendi politikasına göre saklar. Telefonunuzun reklam kimliğini telefonun ayarlarından yenileyebilir ya da silebilirsiniz.",
           ],
         },
         {
           heading: "Kullandığımız hizmetler",
           paragraphs: [
-            "Unity Technologies (Unity Gaming Services: oyuncu hesabı, bulut kaydı, ayarlar ve sunucu kodumuz; satın alma altyapısı), Google (Google Play, Google Play Games), Apple (App Store, Game Center) ve Aptabase (oyun istatistikleri, yalnız izninizle). Unity ve mağazalar verileri ülkenizin dışında, Amerika Birleşik Devletleri dahil, işleyebilir; Aptabase istatistikleri Avrupa Birliği'nde işler. Verilerinizi satmayız ve başka kimseyle paylaşmayız.",
+            "Unity Technologies (Unity Gaming Services: oyuncu hesabı, bulut kaydı, ayarlar ve sunucu kodumuz; satın alma altyapısı), Google (Google Play, Google Play Games, Android'deki reklamlar için AdMob), Apple (App Store, Game Center) ve Aptabase (oyun istatistikleri, yalnız izninizle). Unity, Google ve mağazalar verileri ülkenizin dışında, Amerika Birleşik Devletleri dahil, işleyebilir; Aptabase istatistikleri Avrupa Birliği'nde işler. Verilerinizi para karşılığı satmayız. Bazı yasalar, örneğin bazı ABD eyaletlerininkiler, reklam kimliğinin kişiselleştirilmiş reklam için iletilmesini de satış ya da paylaşma sayar; kişiselleştirilmiş reklamı yukarıdaki Reklamlar bölümünde anlatıldığı gibi kapatabilirsiniz. Verilerinizi başka kimseyle paylaşmayız.",
           ],
         },
         {
           heading: "Hukuki dayanak ve haklarınız",
           paragraphs: [
             "GDPR, KVKK ya da benzeri bir yasanın uygulandığı yerlerde: oyuncu hesabı, bulut kaydı ve satın alma doğrulaması, istediğiniz oyunu sunabilmek için gereklidir; kimliksiz satın alma izi sahtekârlığı önlemeye ve yasal yükümlülüklerimize hizmet eder; oyun istatistikleri yalnızca açık rızanızla gönderilir ve rızanızı istediğiniz zaman geri alabilirsiniz.",
+            "Reklamlar: Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de reklam ancak Google'ın formundaki seçiminizden sonra istenir. Kişiselleştirilmiş reklam orada, Türkiye'de ve Kanada'da yalnızca açık rızanızla gösterilir; rızanızı istediğiniz zaman geri alabilirsiniz. Öteki reklamlar, oyunu ücretsiz tutmaktaki meşru menfaatimize dayanır.",
             "Verilerinizin bir kopyasını isteme, düzeltilmesini ya da silinmesini isteme ve kullanımına itiraz etme haklarınızı saturnwave.apps@gmail.com adresine yazarak kullanabilirsiniz. Ayrıca ülkenizin veri koruma kurumuna şikâyette bulunabilirsiniz.",
           ],
         },
         {
           heading: "Çocuklar",
           paragraphs: [
-            "Oyun 13 yaşından küçük çocuklara yönelik değildir ve onlardan bilerek kişisel veri toplamayız. 13 yaşından küçük bir çocuğun bize veri verdiğini düşünüyorsanız bize yazın, sileriz.",
+            "Oyun 13 yaşından küçük çocuklara yönelik değildir ve onlardan bilerek kişisel veri toplamayız. 13 yaşından küçük bir çocuğun bize veri verdiğini düşünüyorsanız bize yazın, sileriz. Oyun Google'dan yalnız derecesi en çok PG (ebeveyn gözetimi önerilir) olan reklamları ister.",
           ],
         },
         {
           heading: "Değişiklikler",
           paragraphs: [
-            "Oyuna reklam ya da başka hizmetler eklenirse bu politika onlar gelmeden önce güncellenir ve oyun gereken izni sorar. En son değişikliğin tarihi sayfanın başında yazar.",
+            "Oyuna başka hizmetler eklenirse bu politika onlar gelmeden önce güncellenir ve oyun gereken izni sorar. En son değişikliğin tarihi sayfanın başında yazar.",
           ],
         },
       ],
