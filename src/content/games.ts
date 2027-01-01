@@ -1,14 +1,6 @@
-import { languages, type Language } from "./site";
-
-export type PolicySection = { heading: string; paragraphs: readonly string[] };
-
-export type PrivacyPolicy = {
-  title: string;
-  /** The day this text last changed, written out for readers (stores ask for a stable, dated page). */
-  updated: string;
-  intro: string;
-  sections: readonly PolicySection[];
-};
+import type { PrivacyPolicy } from "./policy";
+import { museumPuzzlePrivacy } from "./privacy/museum-puzzle";
+import { languages, type Language, type PageLanguage } from "./site";
 
 /** How a game's panels are coloured on the site. */
 export type GameLook = "sea" | "lot" | "rows" | "museum";
@@ -16,10 +8,11 @@ export type GameLook = "sea" | "lot" | "rows" | "museum";
 export type Game = {
   /** The game's address on the site: /games/<slug>/. Store listings link to it, so it never changes. */
   slug: string;
-  name: Record<Language, string>;
+  /** In the languages of the game's own page, and in any other its policy is published in and the game has a name of its own in. */
+  name: Record<PageLanguage, string> & Partial<Record<Language, string>>;
   /** True while the game's name is not final; the pages then say so. */
   workingTitle: boolean;
-  summary: Record<Language, string>;
+  summary: Record<PageLanguage, string>;
   look: GameLook;
   androidPackage: string;
   /** The store page, once the game is public there. A game with one is listed on the front page; the others are not. */
@@ -33,7 +26,21 @@ export type Game = {
 const museumPuzzle: Game = {
   slug: "museum-puzzle",
   look: "museum",
-  name: { en: "Museum Puzzle", tr: "Müze Yapbozu" },
+  name: {
+    en: "Museum Puzzle",
+    id: "Puzzle Museum",
+    de: "Museumspuzzle",
+    es: "Puzle del Museo",
+    fr: "Puzzle du Musée",
+    it: "Puzzle del Museo",
+    "pt-BR": "Quebra-Cabeça do Museu",
+    ru: "Музейный пазл",
+    tr: "Müze Yapbozu",
+    ja: "美術館パズル",
+    ko: "미술관 퍼즐",
+    "zh-Hans": "美术馆拼图",
+    "zh-Hant": "美術館拼圖",
+  },
   workingTitle: false,
   summary: {
     en: "A match-3 puzzle game: a young painter restores a museum, one jigsaw piece of a public-domain painting at a time.",
@@ -48,228 +55,7 @@ const museumPuzzle: Game = {
     "Plays without a connection; your cloud save catches up once you are back online.",
     "In 13 languages.",
   ],
-  privacy: {
-    en: {
-      title: "Privacy Policy",
-      updated: "1 January 2027",
-      intro:
-        "This policy explains what the game Museum Puzzle, made by SaturnWave, does with your data. It applies to the current version of the game on Android and, when it is released there, on iPhone and iPad.",
-      sections: [
-        {
-          heading: "In short",
-          paragraphs: [
-            "The game keeps your game on your phone and, while Cloud save is on, a copy of your progress and wallet in an account on the servers of Unity Gaming Services. Purchases are made through Google Play or the App Store and are checked by our server code at Unity. On Android, ads are brought by Google's AdMob service and open only when you ask for one; to have an ad ready, Google receives, among other things, your IP address and your phone's advertising ID. If you allow it, the game sends short statistics without any ID to Aptabase. The game never asks for your name, e-mail address or password.",
-          ],
-        },
-        {
-          heading: "Who is responsible",
-          paragraphs: [
-            "SaturnWave (Arcan Caglayan), Edmonton, Alberta, Canada, is responsible for the data described here. You can reach us at saturnwave.apps@gmail.com.",
-          ],
-        },
-        {
-          heading: "What stays on your phone",
-          paragraphs: [
-            "The game keeps your progress, your wallet (coins, lives and boosters, including coins you bought), your settings and the records of the level attempts you play on your phone.",
-            "An attempt record holds the level's number, the moves, the result and the boosters used. It holds no name and nothing about your phone, only a random identifier the game gave this phone. Attempt records never leave the phone.",
-          ],
-        },
-        {
-          heading: "Cloud save and your player account",
-          paragraphs: [
-            "The game opens an invisible player account for you. It asks for no name, e-mail address or password; a random player ID identifies the account. Your progress, your wallet and the list of your purchases are kept in this account on the servers of Unity Gaming Services, which Unity Technologies runs on our behalf.",
-            "Without internet the game plays just the same; your save syncs once you are back online. Your settings, your statistics choice and your attempt records are not part of the cloud save. You can turn the cloud save off with the Cloud save switch in Settings > Account and cloud save; the game then connects to no account and syncs nothing.",
-          ],
-        },
-        {
-          heading: "Google Play Games and Game Center",
-          paragraphs: [
-            "If Google Play Games (Game Center on iPhone and iPad) is on on your phone, your account can be linked to it, so that your save comes back on a new phone. For this, Google or Apple confirms your player ID in this game to Unity; your name, e-mail address and friends list never reach the game.",
-          ],
-        },
-        {
-          heading: "Purchases",
-          paragraphs: [
-            "Purchases are made by Google Play or the App Store; your card and payment details never reach the game or us.",
-            "To tell that a purchase is real, the game sends the purchase record the store gave (the product, the order ID and the store's signed record) to our server code at Unity. The server asks Google Play or Apple about it and keeps the result in your account. Refunded purchases are marked in this list. To prevent fraud, an anonymous trace of your purchases is kept for 36 months, also after you delete your data.",
-          ],
-        },
-        {
-          heading: "Ads",
-          paragraphs: [
-            "On Android the game shows ads from Google's AdMob service; versions released before 2027 show none. An ad opens only when you ask for one, for extra moves or for coins, and the game plays just the same if you never watch one. The game shows no ads on iPhone and iPad.",
-            "So that an ad is ready when you ask, the game asks Google for one when you start a level and when you open the shop. Google then receives your IP address (which can tell your approximate location), your phone's advertising ID, the ID Google gives our games on this phone, details of your phone and of the game, the opening of the game, your taps and the ads you watch, and diagnostics on how the app runs. Google uses these to show and measure ads, to prevent fraud and, where that is allowed, to choose ads by your interests. How Google uses data from apps like this one: https://policies.google.com/technologies/partner-sites",
-            "You decide whether ads are chosen by your interests. In the European Economic Area, the United Kingdom and Switzerland, Google's form asks you before any ad is loaded; Settings > Ad choices opens it again. In US states whose law gives you the right to opt out of personalised ads, Settings > Ad choices opens Google's form for that. At every start the game asks Google whether the form is needed where you are; with that question Google receives your IP address and details of your phone and of the game, but not the advertising ID. In Türkiye and Canada, and when your country is not known, personalised ads are off until you turn them on in Settings; in other countries they start on, and you can turn them off there at any time. Google Play tells the game the country of your account; the game sends it nowhere. You can reset or delete the advertising ID in your phone's settings.",
-          ],
-        },
-        {
-          heading: "What Unity receives",
-          paragraphs: [
-            "The game's purchase library is Unity's. On every purchase attempt, Unity receives the product, the price, the store's receipt, your phone's model and language, and on iPhone and iPad the app identifier Apple gives your device; Unity uses them for its financial records, its legal obligations and to prevent fraud.",
-            "While Cloud save is on, the same library asks Unity for its settings when the game connects to Unity (with the ID Unity gives this installation and the game's version), and at every sign-in to your account it sends Unity a sign-in notice: your player code, the IDs Unity gives this installation, your phone's model, system version, language and region settings, storage size and the time it was switched on, the game's version, when it was installed and whether it came from a store. No advertising ID is sent. These cannot be turned off; while Cloud save is off, only what goes with purchase attempts is sent. Unity's own privacy policy applies to what Unity does with this data: https://unity.com/legal/privacy-policy",
-          ],
-        },
-        {
-          heading: "Game statistics (only if you allow them)",
-          paragraphs: [
-            "The game asks you once whether it may count how it is played. If you allow it, it sends Aptabase, an analytics service, short notes: the game opening, the level you play, whether you won and how many moves were left, the painting and room you completed, the shop opening and what you bought there (without payment details). Each note holds its time and a random number for that session only, with the game's version and your phone's operating system and language. Aptabase counts them in the European Union; from your connection's IP address it works out your approximate location (country and region), and it does not store your IP address.",
-            "The notes hold no name, e-mail address, advertising ID or ID that recognises your phone, and they are never used for advertising. If you say no, the game works just the same. You can change your choice at any time with the Game statistics switch in Settings.",
-          ],
-        },
-        {
-          heading: "Backups, reinstalling and new phones",
-          paragraphs: [
-            "If your phone's backup is turned on, Android may add the game's files and your game account's session to its own backup in your Google account. That backup follows Google's terms.",
-            "If you uninstall and reinstall the game or change phones, your progress and coins come back in only two ways: from your cloud save if your account is linked to Google Play Games or Game Center, otherwise from your phone's backup (if backup is on and a backup was made). Without either, the game starts over and the old save cannot be found. Refunds are asked for from Google Play or Apple.",
-          ],
-        },
-        {
-          heading: "Deleting your data",
-          paragraphs: [
-            "In the game: Settings > Account and cloud save > Delete my data deletes your account and your save in the cloud at once; you choose whether to delete the progress on the phone too. The attempt records can be deleted in Settings > Privacy and data. Uninstalling the game deletes all of its data from the phone.",
-            "If you no longer have the game, write to saturnwave.apps@gmail.com with your player code (shown in Settings > Account and cloud save) and we will delete your account and cloud save. Only the anonymous purchase trace described above is kept, for 36 months.",
-            "What Google received for ads is kept by Google under its own policy. You can reset or delete your phone's advertising ID in the phone's settings.",
-          ],
-        },
-        {
-          heading: "Services we use",
-          paragraphs: [
-            "Unity Technologies (Unity Gaming Services: the player account, cloud save, settings and our server code; the purchase library), Google (Google Play, Google Play Games, AdMob for ads on Android), Apple (App Store, Game Center) and Aptabase (game statistics, only with your permission). Unity, Google and the stores may process data outside your country, including in the United States; Aptabase processes the statistics in the European Union. We do not sell your data for money. Some laws, such as those of some US states, also call it a sale or sharing when an advertising ID is passed on for personalised ads; you can turn personalised ads off as described under Ads. We share your data with no one else.",
-          ],
-        },
-        {
-          heading: "Legal basis and your rights",
-          paragraphs: [
-            "Where the GDPR or a similar law applies: the player account, cloud save and purchase checks are needed to provide the game you asked for; the anonymous purchase trace serves fraud prevention and our legal obligations; game statistics are sent only with your consent, which you can withdraw at any time.",
-            "Ads: in the European Economic Area, the United Kingdom and Switzerland ads are asked for only after your choice on Google's form. Personalised ads are shown there, in Türkiye and in Canada only with your consent, which you can withdraw at any time. Other ads rest on our legitimate interest in keeping the game free.",
-            "You can ask us for a copy of your data, to correct or delete it, or object to its use, by writing to saturnwave.apps@gmail.com. You can also complain to your data protection authority.",
-          ],
-        },
-        {
-          heading: "Children",
-          paragraphs: [
-            "The game is not directed at children under 13 and we do not knowingly collect personal data from them. If you believe a child under 13 has given us data, write to us and we will delete it. The game asks Google only for ads rated no higher than PG (parental guidance).",
-          ],
-        },
-        {
-          heading: "Changes",
-          paragraphs: [
-            "If other services are added to the game, this policy will be updated before they arrive, and the game will ask for any consent they need. The date at the top shows the latest change.",
-          ],
-        },
-      ],
-    },
-    tr: {
-      title: "Gizlilik Politikası",
-      updated: "1 Ocak 2027",
-      intro:
-        "Bu politika, SaturnWave'in geliştirdiği Müze Yapbozu oyununun verilerinizle ne yaptığını anlatır. Oyunun Android'deki ve yayımlandığında iPhone ve iPad'deki şu anki sürümü için geçerlidir.",
-      sections: [
-        {
-          heading: "Kısaca",
-          paragraphs: [
-            "Oyun oyununuzu telefonunuzda tutar; Bulut kaydı açıkken ilerlemenizin ve cüzdanınızın bir kopyasını da Unity Gaming Services'in sunucularındaki bir hesapta saklar. Satın almalar Google Play ya da App Store üzerinden yapılır ve Unity'deki sunucu kodumuzca doğrulanır. Android'de reklamları Google'ın AdMob hizmeti getirir; bir reklam yalnız siz isteyince açılır. Reklamın hazır olması için Google'a, başka bilgilerin yanında, IP adresiniz ve telefonunuzun reklam kimliği gider. İzin verirseniz oyun Aptabase'e kimlik içermeyen kısa istatistikler gönderir. Oyun adınızı, e-posta adresinizi ya da bir parola sormaz.",
-          ],
-        },
-        {
-          heading: "Veri sorumlusu",
-          paragraphs: [
-            "Burada anlatılan verilerden SaturnWave (Arcan Caglayan), Edmonton, Alberta, Kanada sorumludur. Bize saturnwave.apps@gmail.com adresinden ulaşabilirsiniz.",
-          ],
-        },
-        {
-          heading: "Telefonunuzda kalanlar",
-          paragraphs: [
-            "Oyun ilerlemenizi, cüzdanınızı (satın aldığınız altın dahil altın, can ve güçlendiriciler), ayarlarınızı ve oynadığınız bölüm denemelerinin kayıtlarını telefonunuzda tutar.",
-            "Bir deneme kaydı bölümün numarasını, hamleleri, sonucu ve kullanılan güçlendiricileri içerir. Kayıtta adınız ya da telefonunuzun bilgisi yoktur, yalnızca oyunun bu telefona verdiği rastgele bir kimlik vardır. Deneme kayıtları telefondan çıkmaz.",
-          ],
-        },
-        {
-          heading: "Bulut kaydı ve oyuncu hesabınız",
-          paragraphs: [
-            "Oyun sizin için görünmez bir oyuncu hesabı açar. Adınızı, e-postanızı ya da bir parola sormaz; hesabı rastgele bir oyuncu kimliği tanır. İlerlemeniz, cüzdanınız ve satın almalarınızın listesi bu hesapta, Unity Technologies'in bizim adımıza işlettiği Unity Gaming Services sunucularında saklanır.",
-            "İnternet yokken oyun aynen oynanır; kayıt bağlantı gelince eşitlenir. Ayarlarınız, istatistik izniniz ve deneme kayıtlarınız bulut kaydına girmez. Bulut kaydını Ayarlar > Hesap ve bulut kaydı'ndaki Bulut kaydı anahtarıyla kapatabilirsiniz; o zaman oyun hesaba bağlanmaz ve hiçbir şey eşitlenmez.",
-          ],
-        },
-        {
-          heading: "Google Play Games ve Game Center",
-          paragraphs: [
-            "Telefonunuzda Google Play Games (iPhone ve iPad'de Game Center) açıksa hesabınız ona bağlanabilir; böylece kaydınız yeni bir telefonda geri gelir. Bunun için Google ya da Apple, bu oyundaki oyuncu kimliğinizi Unity'ye doğrular; adınız, e-postanız ve arkadaş listeniz oyuna gelmez.",
-          ],
-        },
-        {
-          heading: "Satın almalar",
-          paragraphs: [
-            "Satın almaları Google Play ya da App Store yapar; kart ve ödeme bilgileriniz oyuna da bize de gelmez.",
-            "Bir satın almanın gerçek olduğunu anlamak için oyun, mağazanın verdiği satın alma kaydını (ürün, sipariş kimliği, mağazanın imzalı kaydı) Unity'deki sunucu kodumuza gönderir. Sunucu bunu Google Play'e ya da Apple'a sorar ve sonucu hesabınızda saklar. İade edilen satın almalar bu listede işaretlenir. Sahtekârlığı önlemek için satın almalarınızın kimliksiz bir izi, verilerinizi sildikten sonra da 36 ay saklanır.",
-          ],
-        },
-        {
-          heading: "Reklamlar",
-          paragraphs: [
-            "Oyun Android'de Google'ın AdMob hizmetinin reklamlarını gösterir; 2027'den önce çıkan sürümlerde reklam yoktur. Bir reklam yalnız siz isteyince açılır: fazladan hamle ya da altın için. Hiç reklam izlemezseniz de oyun aynen oynanır. iPhone ve iPad'de reklam yoktur.",
-            "İstediğinizde bir reklam hazır olsun diye oyun, bir bölüme başladığınızda ve mağazayı açtığınızda Google'dan bir reklam ister. O sırada Google'a IP adresiniz (yaklaşık konumunuz bundan anlaşılabilir), telefonunuzun reklam kimliği, Google'ın bu telefondaki oyunlarımıza verdiği kimlik, telefonunuzun ve oyunun bilgileri, oyunun açılması, dokunuşlarınız ve izlediğiniz reklamlar, bir de uygulamanın nasıl çalıştığını gösteren teşhis bilgileri gider. Google bunları reklam göstermek, ölçmek, sahtekârlığı önlemek ve izin verilen yerlerde reklamları ilgi alanlarınıza göre seçmek için kullanır. Google'ın bizimki gibi uygulamalardan aldığı verileri nasıl kullandığı: https://policies.google.com/technologies/partner-sites",
-            "Reklamların ilgi alanlarınıza göre seçilmesine siz karar verirsiniz. Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de, reklam yüklenmeden önce Google'ın formu sorar; Ayarlar > Reklam tercihleri formu yeniden açar. Yasası size kişiselleştirilmiş reklamdan çıkma hakkı veren ABD eyaletlerinde Ayarlar > Reklam tercihleri, Google'ın bunun için hazırladığı formu açar. Oyun her açılışta Google'a, bulunduğunuz yerde formun gerekip gerekmediğini sorar; bu soruyla Google'a IP adresiniz ile telefonunuzun ve oyunun bilgileri gider, reklam kimliğiniz gitmez. Türkiye'de ve Kanada'da, bir de ülkeniz bilinmediğinde, kişiselleştirilmiş reklam siz Ayarlar'dan açana kadar kapalıdır; öteki ülkelerde açık başlar, oradan istediğiniz zaman kapatabilirsiniz. Hesabınızın ülkesini oyuna Google Play söyler; oyun bunu hiçbir yere göndermez. Reklam kimliğinizi telefonunuzun ayarlarından yenileyebilir ya da silebilirsiniz.",
-          ],
-        },
-        {
-          heading: "Unity'ye gidenler",
-          paragraphs: [
-            "Oyunun satın alma altyapısı Unity'nindir. Her satın alma denemesinde Unity'ye ürün, fiyat, mağazanın fişi, telefonunuzun modeli ve dili, iPhone ve iPad'de de Apple'ın cihaza verdiği uygulama kimliği gider; Unity bunları kendi mali kayıtları, yasal yükümlülükleri ve sahtekârlığı önlemek için kullanır.",
-            "Bulut kaydı açıkken aynı altyapı, oyun Unity'ye bağlandığında Unity'den kendi ayarlarını ister (Unity'nin bu kuruluma verdiği kimlikle ve oyunun sürümüyle) ve hesabınıza her girişte Unity'ye bir giriş bildirimi gönderir: oyuncu kodunuz, Unity'nin bu kuruluma verdiği kimlikler, telefonunuzun modeli, işletim sisteminin sürümü, dili ve bölge ayarları, depolama alanının büyüklüğü ve açıldığı an, oyunun sürümü, kurulduğu an ve bir mağazadan kurulup kurulmadığı. Reklam kimliği gitmez. Bu gönderimler kapatılamaz; Bulut kaydı kapalıyken yalnız satın alma denemelerindekiler gider. Unity'nin bu verilerle yaptıklarına Unity'nin kendi gizlilik politikası uygulanır: https://unity.com/legal/privacy-policy",
-          ],
-        },
-        {
-          heading: "Oyun istatistikleri (yalnız izin verirseniz)",
-          paragraphs: [
-            "Oyun, nasıl oynandığını sayıp sayamayacağını size bir kez sorar. İzin verirseniz Aptabase adlı ölçüm hizmetine kısa notlar gönderir: oyunun açılması, oynadığınız bölüm, kazanıp kazanmadığınız ve kaç hamle kaldığı, tamamladığınız tablo ve oda, mağazanın açılması ve mağazada ne aldığınız (ödeme bilgisi olmadan). Her notta zamanı ve yalnızca o oturuma ait rastgele bir numara olur; oyunun sürümü, telefonunuzun işletim sistemi ve dili de gider. Aptabase notları Avrupa Birliği'nde sayar; bağlantınızın IP adresinden yaklaşık konumunuzu (ülke ve bölge) çıkarır ve IP adresini saklamaz.",
-            "Notlarda adınız, e-postanız, reklam kimliğiniz ya da telefonunuzu tanıyan bir kimlik yoktur; notlar reklam için kullanılmaz. İzin vermezseniz oyun aynen çalışır. Kararınızı Ayarlar'daki Oyun istatistikleri anahtarıyla istediğiniz zaman değiştirebilirsiniz.",
-          ],
-        },
-        {
-          heading: "Yedekleme, yeniden kurulum ve yeni telefon",
-          paragraphs: [
-            "Telefonunuzun yedeklemesi açıksa Android oyunun dosyalarını ve oyun hesabınızın oturumunu Google hesabınızdaki kendi yedeğine katabilir. Bu yedek Google'ın kurallarına tabidir.",
-            "Oyunu silip yeniden kurarsanız ya da telefon değiştirirseniz ilerlemeniz ve altınınız yalnız iki yoldan geri gelir: hesabınız Google Play Games'e ya da Game Center'a bağlıysa bulut kaydından, değilse telefonunuzun yedeğinden (yedekleme açıksa ve yedek alınmışsa). İkisi de yoksa oyun baştan başlar ve eski kayıt bulunamaz. Satın alma iadesini Google Play'den ya da Apple'dan istersiniz.",
-          ],
-        },
-        {
-          heading: "Verilerinizi silmek",
-          paragraphs: [
-            "Oyunun içinden: Ayarlar > Hesap ve bulut kaydı > Verilerimi sil, buluttaki hesabınızı ve kaydınızı hemen siler; telefondaki ilerlemeyi de silip silmeyeceğinizi siz seçersiniz. Deneme kayıtları Ayarlar > Gizlilik ve veri'den silinebilir. Oyunu kaldırmak bütün verilerini telefondan siler.",
-            "Oyun artık telefonunuzda değilse saturnwave.apps@gmail.com adresine oyuncu kodunuzla (Ayarlar > Hesap ve bulut kaydı'nda yazar) yazın; hesabınızı ve bulut kaydınızı sileriz. Yalnız yukarıda anlatılan kimliksiz satın alma izi 36 ay saklanır.",
-            "Google'ın reklamlar için aldıklarını Google kendi politikasına göre saklar. Telefonunuzun reklam kimliğini telefonun ayarlarından yenileyebilir ya da silebilirsiniz.",
-          ],
-        },
-        {
-          heading: "Kullandığımız hizmetler",
-          paragraphs: [
-            "Unity Technologies (Unity Gaming Services: oyuncu hesabı, bulut kaydı, ayarlar ve sunucu kodumuz; satın alma altyapısı), Google (Google Play, Google Play Games, Android'deki reklamlar için AdMob), Apple (App Store, Game Center) ve Aptabase (oyun istatistikleri, yalnız izninizle). Unity, Google ve mağazalar verileri ülkenizin dışında, Amerika Birleşik Devletleri dahil, işleyebilir; Aptabase istatistikleri Avrupa Birliği'nde işler. Verilerinizi para karşılığı satmayız. Bazı yasalar, örneğin bazı ABD eyaletlerininkiler, reklam kimliğinin kişiselleştirilmiş reklam için iletilmesini de satış ya da paylaşma sayar; kişiselleştirilmiş reklamı yukarıdaki Reklamlar bölümünde anlatıldığı gibi kapatabilirsiniz. Verilerinizi başka kimseyle paylaşmayız.",
-          ],
-        },
-        {
-          heading: "Hukuki dayanak ve haklarınız",
-          paragraphs: [
-            "GDPR, KVKK ya da benzeri bir yasanın uygulandığı yerlerde: oyuncu hesabı, bulut kaydı ve satın alma doğrulaması, istediğiniz oyunu sunabilmek için gereklidir; kimliksiz satın alma izi sahtekârlığı önlemeye ve yasal yükümlülüklerimize hizmet eder; oyun istatistikleri yalnızca açık rızanızla gönderilir ve rızanızı istediğiniz zaman geri alabilirsiniz.",
-            "Reklamlar: Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de reklam ancak Google'ın formundaki seçiminizden sonra istenir. Kişiselleştirilmiş reklam orada, Türkiye'de ve Kanada'da yalnızca açık rızanızla gösterilir; rızanızı istediğiniz zaman geri alabilirsiniz. Öteki reklamlar, oyunu ücretsiz tutmaktaki meşru menfaatimize dayanır.",
-            "Verilerinizin bir kopyasını isteme, düzeltilmesini ya da silinmesini isteme ve kullanımına itiraz etme haklarınızı saturnwave.apps@gmail.com adresine yazarak kullanabilirsiniz. Ayrıca ülkenizin veri koruma kurumuna şikâyette bulunabilirsiniz.",
-          ],
-        },
-        {
-          heading: "Çocuklar",
-          paragraphs: [
-            "Oyun 13 yaşından küçük çocuklara yönelik değildir ve onlardan bilerek kişisel veri toplamayız. 13 yaşından küçük bir çocuğun bize veri verdiğini düşünüyorsanız bize yazın, sileriz. Oyun Google'dan yalnız derecesi en çok PG (ebeveyn gözetimi önerilir) olan reklamları ister.",
-          ],
-        },
-        {
-          heading: "Değişiklikler",
-          paragraphs: [
-            "Oyuna başka hizmetler eklenirse bu politika onlar gelmeden önce güncellenir ve oyun gereken izni sorar. En son değişikliğin tarihi sayfanın başında yazar.",
-          ],
-        },
-      ],
-    },
-  },
+  privacy: museumPuzzlePrivacy,
 };
 
 const pastelRows: Game = {
@@ -749,6 +535,16 @@ export const availableGames: readonly Game[] = games.filter((game) => game.store
 
 export function gameBySlug(slug: string): Game | undefined {
   return games.find((game) => game.slug === slug);
+}
+
+/** The game's name as somebody reading this language knows it: the English one where it has no other. */
+export function nameIn(game: Game, language: Language): string {
+  return game.name[language] ?? game.name.en;
+}
+
+/** Where a game's policy stands in one language. The stores and the games themselves link there, so it never changes. */
+export function policyAddress(game: Game, language: Language): string {
+  return `/games/${game.slug}/privacy/${language}/`;
 }
 
 /** The languages a game's policy is published in. */

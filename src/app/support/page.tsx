@@ -9,14 +9,10 @@ export default function Support() {
   return (
     <article className="plain-page">
       <h1>Support</h1>
-      {site.contactEmail ? (
-        <p className="lead">
-          Write to <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> and tell us which game and phone you
-          play on. We answer in English and Turkish.
-        </p>
-      ) : (
-        <p className="lead">A support address will be added here before the first game is released.</p>
-      )}
+      <p className="lead">
+        Write to <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> and tell us which game and phone you
+        play on. We answer in English and Turkish.
+      </p>
       <h2>Privacy</h2>
       <ul className="link-list">
         {games.map((game) => (

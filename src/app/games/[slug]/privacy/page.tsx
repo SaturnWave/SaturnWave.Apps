@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PrivacyPolicyView } from "@/components/PrivacyPolicyView";
 import { gameBySlug, games } from "@/content/games";
+import { policyMetadata } from "@/content/policyMetadata";
 
 // The address a store listing links to: the English policy, with links to the other languages.
 export const dynamicParams = false;
@@ -12,7 +13,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/games/[slug]/privacy">): Promise<Metadata> {
   const game = gameBySlug((await params).slug);
-  return game ? { title: `${game.privacy.en.title} · ${game.name.en}` } : {};
+  return game ? policyMetadata(game, "en") : {};
 }
 
 export default async function Privacy({ params }: PageProps<"/games/[slug]/privacy">) {

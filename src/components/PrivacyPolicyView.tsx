@@ -1,42 +1,35 @@
 import Link from "next/link";
-import { policyFor, policyLanguages, type Game } from "@/content/games";
+import { nameIn, policyAddress, policyFor, policyLanguages, type Game } from "@/content/games";
+import { policyWords } from "@/content/policyWords";
 import { languageNames, site, type Language } from "@/content/site";
 import { GameFilm } from "./GameFilm";
-
-const contactWords: Record<Language, { heading: string; write: string; pending: string }> = {
-  en: { heading: "Contact", write: "Questions about this policy:", pending: "A contact address will be added here before the game is released." },
-  tr: { heading: "İletişim", write: "Bu politikayla ilgili sorular için:", pending: "İletişim adresi oyun yayına çıkmadan önce buraya eklenecek." },
-};
-
-const contentsWord: Record<Language, string> = { en: "On this page", tr: "Bu sayfada" };
-
-const updatedWord: Record<Language, string> = { en: "Last updated", tr: "Son güncelleme" };
 
 /** One game's privacy policy in one language, or in English where that one is missing, with links to its other languages. */
 export function PrivacyPolicyView({ game, language: asked }: { game: Game; language: Language }) {
   const { language, policy } = policyFor(game, asked);
   const published = policyLanguages(game);
-  const contact = contactWords[language];
+  const words = policyWords[language];
   // Every policy opens with its own summary ("In short"), which is set larger than the rest.
   const [summary, ...sections] = policy.sections;
   return (
     <article lang={language}>
       <header className={`policy-header look-${game.look}`}>
         <div className="policy-title">
-          <Link href={`/games/${game.slug}/`}>{game.name[language]}</Link>
+          <Link href={`/games/${game.slug}/`}>{nameIn(game, language)}</Link>
           <h1>{policy.title}</h1>
           <p>
-            {updatedWord[language]}: {policy.updated}
+            {words.lastUpdated}
+            {policy.updated}
           </p>
           {published.length > 1 && (
-            <nav aria-label="Languages" className="language-switch">
+            <nav aria-label={words.languages} className="language-switch">
               {published.map((other) =>
                 other === language ? (
                   <span key={other} aria-current="page">
                     {languageNames[other]}
                   </span>
                 ) : (
-                  <Link key={other} href={`/games/${game.slug}/privacy/${other}/`} hrefLang={other} lang={other}>
+                  <Link key={other} href={policyAddress(game, other)} hrefLang={other} lang={other}>
                     {languageNames[other]}
                   </Link>
                 ),
@@ -49,13 +42,13 @@ export function PrivacyPolicyView({ game, language: asked }: { game: Game; langu
         </div>
       </header>
       <div className="policy-body">
-        <nav className="contents" aria-label={contentsWord[language]}>
+        <nav className="contents" aria-label={words.onThisPage}>
           {sections.map((section, index) => (
             <a key={section.heading} href={`#section-${index + 1}`}>
               {section.heading}
             </a>
           ))}
-          <a href="#contact">{contact.heading}</a>
+          <a href="#contact">{words.contactHeading}</a>
         </nav>
         <div className="policy-text">
           <section className="policy-summary">
@@ -74,14 +67,11 @@ export function PrivacyPolicyView({ game, language: asked }: { game: Game; langu
             </section>
           ))}
           <section id="contact">
-            <h2>{contact.heading}</h2>
-            {site.contactEmail ? (
-              <p>
-                {contact.write} <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
-              </p>
-            ) : (
-              <p>{contact.pending}</p>
-            )}
+            <h2>{words.contactHeading}</h2>
+            <p>
+              {words.questions}
+              <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+            </p>
           </section>
         </div>
       </div>

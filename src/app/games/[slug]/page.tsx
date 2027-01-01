@@ -5,8 +5,8 @@ import { GameFilm } from "@/components/GameFilm";
 import { Picture } from "@/components/Picture";
 import { PlayLink } from "@/components/PlayLink";
 import { artwork } from "@/content/artwork";
-import { availableGames, gameBySlug, games, policyLanguages } from "@/content/games";
-import { languageNames, site } from "@/content/site";
+import { availableGames, gameBySlug, games, policyAddress } from "@/content/games";
+import { languageNames, pageLanguages, site } from "@/content/site";
 
 export const dynamicParams = false;
 
@@ -37,6 +37,8 @@ export default async function GamePage({ params }: PageProps<"/games/[slug]">) {
   // The first screenshot already stands large at the top, unless a clip plays there.
   const furtherScreenshots = art?.screenshots.slice(art.clip ? 0 : 1) ?? [];
   const otherGames = availableGames.filter((other) => other !== game);
+  // The policy's own page lists every language it is published in.
+  const linkedPolicies = pageLanguages.filter((language) => game.privacy[language] !== undefined);
 
   return (
     <>
@@ -54,8 +56,8 @@ export default async function GamePage({ params }: PageProps<"/games/[slug]">) {
             </p>
             <div className="links">
               <PlayLink game={game} />
-              {policyLanguages(game).map((language) => (
-                <Link key={language} href={`/games/${game.slug}/privacy/${language}/`} hrefLang={language}>
+              {linkedPolicies.map((language) => (
+                <Link key={language} href={policyAddress(game, language)} hrefLang={language}>
                   Privacy policy{language !== "en" && <span lang={language}> ({languageNames[language]})</span>}
                 </Link>
               ))}

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PrivacyPolicyView } from "@/components/PrivacyPolicyView";
-import { gameBySlug, games, policyFor } from "@/content/games";
+import { gameBySlug, games } from "@/content/games";
+import { policyMetadata } from "@/content/policyMetadata";
 import { languages, type Language } from "@/content/site";
 
 export const dynamicParams = false;
@@ -17,9 +18,7 @@ function isLanguage(value: string): value is Language {
 export async function generateMetadata({ params }: PageProps<"/games/[slug]/privacy/[language]">): Promise<Metadata> {
   const { slug, language } = await params;
   const game = gameBySlug(slug);
-  if (!game || !isLanguage(language)) return {};
-  const shown = policyFor(game, language);
-  return { title: `${shown.policy.title} · ${game.name[shown.language]}` };
+  return game && isLanguage(language) ? policyMetadata(game, language) : {};
 }
 
 export default async function PrivacyInLanguage({ params }: PageProps<"/games/[slug]/privacy/[language]">) {
