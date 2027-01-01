@@ -12,7 +12,7 @@ export const site = {
  * names. The codes are the ones the games use themselves and they are part of a policy's address, which the games open:
  * they never change.
  */
-export const languages = ["en", "id", "de", "es", "fr", "it", "pt-BR", "tr", "ru", "ja", "ko", "zh-Hans", "zh-Hant"] as const;
+export const languages = ["en", "id", "de", "es", "fr", "it", "pl", "pt-BR", "tr", "ru", "ja", "ko", "zh-Hans", "zh-Hant"] as const;
 export type Language = (typeof languages)[number];
 
 export const languageNames: Record<Language, string> = {
@@ -22,6 +22,7 @@ export const languageNames: Record<Language, string> = {
   es: "Español",
   fr: "Français",
   it: "Italiano",
+  pl: "Polski",
   "pt-BR": "Português (Brasil)",
   tr: "Türkçe",
   ru: "Русский",

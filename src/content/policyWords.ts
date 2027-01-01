@@ -56,6 +56,13 @@ export const policyWords: Record<Language, PolicyWords> = {
     contactHeading: "Contatti",
     questions: "Domande su questa informativa: ",
   },
+  pl: {
+    languages: "Języki",
+    onThisPage: "Na tej stronie",
+    lastUpdated: "Ostatnia aktualizacja: ",
+    contactHeading: "Kontakt",
+    questions: "Pytania dotyczące tej polityki: ",
+  },
   "pt-BR": {
     languages: "Idiomas",
     onThisPage: "Nesta página",

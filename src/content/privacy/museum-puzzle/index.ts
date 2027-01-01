@@ -14,12 +14,15 @@ import { tr } from "./tr";
 import { zhHans } from "./zh-Hans";
 import { zhHant } from "./zh-Hant";
 
+/** The site's languages that Museum Puzzle is played in. */
+type GameLanguage = Exclude<Language, "pl">;
+
 /**
  * Museum Puzzle's policy in every language of the game. The English text is the original: a change starts there and goes
  * into all the others the same day, with the same sections and paragraphs. Settings and buttons are called what the game
  * calls them in that language.
  */
-export const museumPuzzlePrivacy: Record<Language, PrivacyPolicy> = {
+export const museumPuzzlePrivacy: Record<GameLanguage, PrivacyPolicy> = {
   en,
   id,
   de,
